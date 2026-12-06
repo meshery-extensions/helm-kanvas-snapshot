@@ -117,7 +117,7 @@ Or you may configure your IDE, for example, Visual Studio Code to automatically 
 
 # New to Git?
 
-Resources: https://lab.github.com and https://try.github.com/
+Resources: [GitHub Skills](https://skills.github.com/) and [Git and GitHub learning resources](https://docs.github.com/en/get-started/start-your-journey/git-and-github-learning-resources)
 
 ### License
 
