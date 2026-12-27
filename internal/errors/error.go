@@ -42,7 +42,7 @@ func ErrGeneratingSnapshot(err error) error {
 		[]string{"Failed to generate snapshot."},
 		[]string{err.Error()},
 		[]string{"Snapshot generation failed due to an error."},
-		[]string{"Check Meshery Cloud API connection and payload."},
+		[]string{"Check that the GitHub workflow access token is valid and that the snapshot workflow dispatch payload is correct."},
 	)
 }
 
