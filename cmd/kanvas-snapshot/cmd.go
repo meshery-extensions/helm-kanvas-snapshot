@@ -192,7 +192,7 @@ func dispatchSnapshotWorkflow(dispatchURL, contentID, assetLocation, email, work
 		return errors.ErrGitHubAuth(string(body))
 	}
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
-		return errors.ErrUnexpectedResponseCode(resp.StatusCode, string(body))
+		return errors.ErrGitHubDispatchFailed(resp.StatusCode, string(body))
 	}
 
 	return nil
