@@ -1,0 +1,169 @@
+{
+  "errors": [
+    {
+      "code": "kanvas-snapshot-900",
+      "moniker": "ErrInvalidChartURICode",
+      "component": {
+        "name": "kanvas-snapshot",
+        "type": "component"
+      },
+      "numericCode": "900",
+      "severity": "alert",
+      "shortDescription": "Invalid or missing Helm chart URI.",
+      "probableCause": [
+        "The provided URI for the Helm chart is either missing or invalid."
+      ],
+      "suggestedRemediation": [
+        "Ensure the Helm chart URI is correctly provided."
+      ]
+    },
+    {
+      "code": "kanvas-snapshot-901",
+      "moniker": "ErrCreatingMesheryDesignCode",
+      "component": {
+        "name": "kanvas-snapshot",
+        "type": "component"
+      },
+      "numericCode": "901",
+      "severity": "alert",
+      "shortDescription": "Failed to create Meshery design.",
+      "probableCause": [
+        "Meshery Design creation failed due to an error."
+      ],
+      "suggestedRemediation": [
+        "Check Meshery API connection and ensure the payload is correct."
+      ]
+    },
+    {
+      "code": "kanvas-snapshot-902",
+      "moniker": "ErrGeneratingSnapshotCode",
+      "component": {
+        "name": "kanvas-snapshot",
+        "type": "component"
+      },
+      "numericCode": "902",
+      "severity": "alert",
+      "shortDescription": "Failed to generate snapshot.",
+      "probableCause": [
+        "Snapshot generation failed due to an error."
+      ],
+      "suggestedRemediation": [
+        "Check that the GitHub workflow access token is valid and that the snapshot workflow dispatch payload is correct."
+      ]
+    },
+    {
+      "code": "kanvas-snapshot-903",
+      "moniker": "ErrHTTPPostRequestCode",
+      "component": {
+        "name": "kanvas-snapshot",
+        "type": "component"
+      },
+      "numericCode": "903",
+      "severity": "alert",
+      "shortDescription": "Failed to perform HTTP POST request.",
+      "probableCause": [
+        "HTTP POST request failed during interaction with Meshery API."
+      ],
+      "suggestedRemediation": [
+        "Check Meshery API endpoint and ensure valid request payload."
+      ]
+    },
+    {
+      "code": "kanvas-snapshot-905",
+      "moniker": "ErrDecodingAPICode",
+      "component": {
+        "name": "kanvas-snapshot",
+        "type": "component"
+      },
+      "numericCode": "905",
+      "severity": "alert",
+      "shortDescription": "Failed to decode API response.",
+      "probableCause": [
+        "API response could not be decoded into the expected format."
+      ],
+      "suggestedRemediation": [
+        "Ensure the Meshery API response format is correct."
+      ]
+    },
+    {
+      "code": "kanvas-snapshot-906",
+      "moniker": "ErrUnexpectedResponseCodeCode",
+      "component": {
+        "name": "kanvas-snapshot",
+        "type": "component"
+      },
+      "numericCode": "906",
+      "severity": "alert",
+      "shortDescription": "Received unexpected response code from Meshery API.",
+      "probableCause": [
+        "The API returned an unexpected status code."
+      ],
+      "suggestedRemediation": [
+        "Check the request details and ensure the Meshery API is functioning correctly."
+      ]
+    },
+    {
+      "code": "kanvas-snapshot-907",
+      "moniker": "ErrRequiredFieldNotProvidedCode",
+      "component": {
+        "name": "kanvas-snapshot",
+        "type": "component"
+      },
+      "numericCode": "907",
+      "severity": "alert",
+      "shortDescription": "All required flags are not passed."
+    },
+    {
+      "code": "kanvas-snapshot-908",
+      "moniker": "ErrInvalidEmailFormatCode",
+      "component": {
+        "name": "kanvas-snapshot",
+        "type": "component"
+      },
+      "numericCode": "908",
+      "severity": "alert",
+      "shortDescription": "Invalid email format provided.",
+      "probableCause": [
+        "The email provided for the Kanvas snapshot request is not in the correct format."
+      ],
+      "suggestedRemediation": [
+        "Ensure the email address follows the correct format (e.g., user@example.com)."
+      ]
+    },
+    {
+      "code": "kanvas-snapshot-909",
+      "moniker": "ErrGitHubAuthCode",
+      "component": {
+        "name": "kanvas-snapshot",
+        "type": "component"
+      },
+      "numericCode": "909",
+      "severity": "alert",
+      "shortDescription": "GitHub API authentication failed (bad credentials).",
+      "probableCause": [
+        "GitHub API returned a 401 Unauthorized or bad credentials error."
+      ],
+      "suggestedRemediation": [
+        "Check that your GitHub workflow access token is valid and has the correct permissions."
+      ]
+    },
+    {
+      "code": "kanvas-snapshot-910",
+      "moniker": "ErrGitHubDispatchFailedCode",
+      "component": {
+        "name": "kanvas-snapshot",
+        "type": "component"
+      },
+      "numericCode": "910",
+      "severity": "alert",
+      "shortDescription": "Snapshot workflow dispatch to GitHub failed.",
+      "probableCause": [
+        "The GitHub Actions workflow dispatch endpoint returned an unexpected status code."
+      ],
+      "suggestedRemediation": [
+        "Check that the workflow access token is valid, that the workflow file exists on the default branch, and that the request payload is correct."
+      ]
+    }
+  ],
+  "schemaVersion": 2
+}
