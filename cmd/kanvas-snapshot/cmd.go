@@ -31,10 +31,10 @@ var (
 	designName string
 )
 
-var emailRegex = regexp.MustCompile(`^[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$`)
+var emailRegex = regexp.MustCompile(`(?i)^[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$`)
 
 var generateKanvasSnapshotCmd = &cobra.Command{
-	Use:   "kanvas",
+	Use:   "helm-kanvas-snapshot",
 	Short: "Generate a Kanvas snapshot using a Helm chart",
 	Long: `Generate a Kanvas snapshot by providing a Helm chart URI.
 
@@ -42,11 +42,11 @@ var generateKanvasSnapshotCmd = &cobra.Command{
 
 		Example usage:
 
-		helm kanvas-snapshot -f https://meshery.github.io/meshery.io/charts/meshery-v0.7.109.tgz -e your-email@example.com --name nginx-helm
+		helm helm-kanvas-snapshot -f https://meshery.github.io/meshery.io/charts/meshery-v0.7.109.tgz -e your-email@example.com --name nginx-helm
 
 		Flags:
 		-f, --file  string	URI to Helm chart (required)
-		-e, --email string	email address to notify when snapshot is ready (required)
+		-e, --email string	email address to notify when snapshot is ready (optional)
 		    --name  string	(optional) name for the Meshery design
 		-h			Help for Helm Kanvas Snapshot plugin`,
 
@@ -166,9 +166,15 @@ func CreateMesheryDesign(uri, name, email string) (string, error) {
 	return "", errors.ErrCreatingMesheryDesign(fmt.Errorf("failed to extract design ID from response"))
 }
 
+const workflowDispatchURL = "https://api.github.com/repos/meshery-extensions/helm-kanvas-snapshot/actions/workflows/kanvas.yaml/dispatches"
+
 func GenerateSnapshot(contentID, assetLocation, email string, workflowAccessToken string) error {
+	return dispatchSnapshotWorkflow(workflowDispatchURL, contentID, assetLocation, email, workflowAccessToken)
+}
+
+func dispatchSnapshotWorkflow(dispatchURL, contentID, assetLocation, email, workflowAccessToken string) error {
 	payload := fmt.Sprintf(`{"ref":"master","inputs":{"contentID":"%s","assetLocation":"%s", "email":"%s"}}`, contentID, assetLocation, email)
-	req, err := http.NewRequest("POST", "https://api.github.com/repos/meshery-extensions/helm-kanvas-snapshot/actions/workflows/kanvas.yaml/dispatches", bytes.NewBuffer([]byte(payload)))
+	req, err := http.NewRequest("POST", dispatchURL, bytes.NewBuffer([]byte(payload)))
 	if err != nil {
 		return err
 	}
@@ -183,10 +189,10 @@ func GenerateSnapshot(contentID, assetLocation, email string, workflowAccessToke
 	defer resp.Body.Close()
 	body, _ := io.ReadAll(resp.Body)
 	if resp.StatusCode == 401 || resp.StatusCode == 403 {
-		handleError(errors.ErrGitHubAuth(string(body)))
+		return errors.ErrGitHubAuth(string(body))
 	}
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
-		handleError(errors.ErrCreatingMesheryDesign(err))
+		return errors.ErrGitHubDispatchFailed(resp.StatusCode, string(body))
 	}
 
 	return nil

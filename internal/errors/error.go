@@ -16,6 +16,7 @@ var (
 	ErrRequiredFieldNotProvidedCode = "kanvas-snapshot-907"
 	ErrInvalidEmailFormatCode       = "kanvas-snapshot-908"
 	ErrGitHubAuthCode               = "kanvas-snapshot-909"
+	ErrGitHubDispatchFailedCode     = "kanvas-snapshot-910"
 )
 
 func ErrInvalidChartURI(err error) error {
@@ -41,7 +42,7 @@ func ErrGeneratingSnapshot(err error) error {
 		[]string{"Failed to generate snapshot."},
 		[]string{err.Error()},
 		[]string{"Snapshot generation failed due to an error."},
-		[]string{"Check Meshery Cloud API connection and payload."},
+		[]string{"Check that the GitHub workflow access token is valid and that the snapshot workflow dispatch payload is correct."},
 	)
 }
 
@@ -96,5 +97,14 @@ func ErrGitHubAuth(body string) error {
 		[]string{fmt.Sprintf("Error: GitHub API authentication failed due to bad credentials. Body: %s", body)},
 		[]string{"GitHub API returned a 401 Unauthorized or bad credentials error."},
 		[]string{"Check that your GitHub workflow access token is valid and has the correct permissions."},
+	)
+}
+
+func ErrGitHubDispatchFailed(statusCode int, body string) error {
+	return errors.New(ErrGitHubDispatchFailedCode, errors.Alert,
+		[]string{"Snapshot workflow dispatch to GitHub failed."},
+		[]string{fmt.Sprintf("Status Code: %d, Body: %s", statusCode, body)},
+		[]string{"The GitHub Actions workflow dispatch endpoint returned an unexpected status code."},
+		[]string{"Check that the workflow access token is valid, that the workflow file exists on the default branch, and that the request payload is correct."},
 	)
 }
