@@ -1,13 +1,56 @@
 package cmd
 
 import (
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"os/exec"
 	"strings"
 	"testing"
 )
+
+// TestMain runs the plugin instead of the tests when TestExitCode starts this binary again.
+func TestMain(m *testing.M) {
+	if os.Getenv("RUN_PLUGIN") == "1" {
+		Main("token", "http://127.0.0.1:0", "http://127.0.0.1:0", "token")
+		os.Exit(0)
+	}
+	os.Exit(m.Run())
+}
+
+func TestExitCode(t *testing.T) {
+	tests := []struct {
+		name       string
+		args       []string
+		wantCode   int
+		wantOutput string
+	}{
+		{"missing file flag", nil, 1, `required flag(s) "file" not set`},
+		{"unknown flag", []string{"-f", "chart.tgz", "--bogus"}, 1, "unknown flag: --bogus"},
+		{"flag without a value", []string{"-f"}, 1, "flag needs an argument"},
+		{"help", []string{"--help"}, 0, "Usage:"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			cmd := exec.Command(os.Args[0], tt.args...)
+			cmd.Env = append(os.Environ(), "RUN_PLUGIN=1")
+			out, err := cmd.CombinedOutput()
+			var exitErr *exec.ExitError
+			if err != nil && !errors.As(err, &exitErr) {
+				t.Fatalf("could not run the plugin: %v", err)
+			}
+			if got := cmd.ProcessState.ExitCode(); got != tt.wantCode {
+				t.Errorf("exit code = %d, want %d", got, tt.wantCode)
+			}
+			if !strings.Contains(string(out), tt.wantOutput) {
+				t.Errorf("output %q does not contain %q", out, tt.wantOutput)
+			}
+		})
+	}
+}
 
 func TestIsValidEmail(t *testing.T) {
 	tests := []struct {

@@ -213,11 +213,9 @@ func Main(providerToken, mesheryCloudAPIBaseURL, mesheryAPIBaseURL, workflowAcce
 
 	_ = generateKanvasSnapshotCmd.MarkFlagRequired("file")
 
+	// Cobra has already printed the error and the usage.
 	if err := generateKanvasSnapshotCmd.Execute(); err != nil {
-		errors.ErrHTTPPostRequest(err)
-		generateKanvasSnapshotCmd.SetFlagErrorFunc(func(_ *cobra.Command, _ error) error {
-			return nil
-		})
+		os.Exit(1)
 	}
 }
 
