@@ -37,7 +37,7 @@ Helm charts can be complex, especially when custom configurations are applied vi
 1. **Snapshot Generation:** Create visual snapshots of Helm charts, complete with associated resources.
 2. **Synchronous/Asynchronous Delivery:** Choose between receiving snapshots via email or directly in the terminal.
 3. **Seamless Integration:** Leverages Meshery Cloud and GitHub Actions to handle snapshot rendering.
-4. **Support for Packaged Charts:** Works with both packaged `.tar.gz` charts and unpackaged Helm charts.
+4. **Support for Packaged Charts:** Works with packaged `.tgz` / `.tar.gz` charts served at a URL.
 
 ## Installation and Use
 
@@ -71,13 +71,13 @@ helm plugin update helm-kanvas-snapshot
 ```
 ### Usage
 
-Once the plugin is installed, you can generate a snapshot using either a packaged or unpackaged Helm chart.
+Once the plugin is installed, you can generate a snapshot from a packaged Helm chart available at a URL.
 
 ```bash
 helm helm-kanvas-snapshot -f <chart-URI> [--name <snapshot-name>] [-e <email>]
 ```
 
-- **`-f`**, **`--file`**: (required) path or URL to the Helm chart (required).
+- **`-f`**, **`--file`**: URL to the packaged Helm chart (required).
 - **`--name`**: (optional) name for the snapshot. If not provided, a name will be auto-generated based on the chart name.
 -  **`-e`**, **`--email`**: (optional) email address to notify when snapshot is ready. If not provided, a link to the snapshot will be displayed in the terminal.
 
