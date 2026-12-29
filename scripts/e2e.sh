@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 
-source utils.sh
+source "$(dirname "${BASH_SOURCE[0]}")/utils.sh"
 
 trap "fail_trap" EXIT
+set -e
 make PROVIDER_TOKEN=$PROVIDER_TOKEN WORKFLOW_ACCESS_TOKEN=$WORKFLOW_ACCESS_TOKEN local.build
 installFileFromLocal
 echo
