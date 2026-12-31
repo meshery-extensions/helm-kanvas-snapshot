@@ -19,7 +19,7 @@ include helpers/Makefile.core.mk
 all: dep-check build
 ## Lint check
 golangci: error dep-check
-	golangci-lint run --exclude-use-default
+	golangci-lint run
 
 ## Analyze error codes
 error: dep-check
