@@ -5,11 +5,19 @@ on:
       - "master"
     paths:
       - "**.go"
+      - ".golangci.yml"
+      - ".github/workflows/build-and-release-snapshot-plugin.yml"
+      - ".github/workflows/go-testing-ci.yml"
+      - ".github/workflows/golangci-lint.yml"
   pull_request:
     branches:
       - "master"
     paths:
       - "**.go"
+      - ".golangci.yml"
+      - ".github/workflows/build-and-release-snapshot-plugin.yml"
+      - ".github/workflows/go-testing-ci.yml"
+      - ".github/workflows/golangci-lint.yml"
   workflow_dispatch:
     inputs:
       logLevel:
@@ -33,9 +41,9 @@ jobs:
           cache: false
       - uses: actions/checkout@v4
       - name: golangci-lint
-        uses: golangci/golangci-lint-action@v6
+        uses: golangci/golangci-lint-action@v9
         with:
-          version: v1.59
+          version: v2.16
           args: --config=.golangci.yml --timeout=10m
   unit-tests:
     name: Unit tests

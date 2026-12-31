@@ -1,25 +1,37 @@
+version: "2"
+
 run:
   timeout: 5m
 
 linters:
-  disable-all: true
+  default: none
   enable:
-    - gofmt
-    - gosimple
     - govet
     - misspell
     - revive
-    - unused
     - staticcheck
+    - unused
+  settings:
+    staticcheck:
+      checks: ["S*", "SA*"]
+  exclusions:
+    generated: lax
+    paths: &excluded-paths
+      - '(^|/)(vendor|third_party|testdata|examples|Godeps|builtin)/'
+      - '.*pkg/mod.*/'
+      - '.*go/.*/'
+      - '.*Cellar.*/'
+      - '.*libexec.*/'
+      - '.*toolchain@.*'
+    presets:
+      - comments
+      - legacy
 
-linters-settings:
-  gofmt:
-    simplify: true
-issues:
-  exclude-dirs:
-    - '.*pkg/mod.*'
-    - '.*go/.*'
-    - '.*Cellar.*'             # Skip Homebrew Go installation directory
-    - '.*libexec.*'
-  exclude-files:
-    - '.*toolchain@.*'
+formatters:
+  enable:
+    - gofmt
+  settings:
+    gofmt:
+      simplify: true
+  exclusions:
+    paths: *excluded-paths
