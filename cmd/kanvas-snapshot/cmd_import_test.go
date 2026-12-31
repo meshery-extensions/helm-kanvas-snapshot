@@ -3,11 +3,18 @@ package main
 import (
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 )
 
 func TestCreateMesheryDesign_ReplyShapes(t *testing.T) {
+	designFile := filepath.Join(t.TempDir(), "design.yaml")
+	if err := os.WriteFile(designFile, []byte("name: test\n"), 0o600); err != nil {
+		t.Fatalf("write temp design: %v", err)
+	}
+
 	tests := []struct {
 		name    string
 		body    string
@@ -53,7 +60,7 @@ func TestCreateMesheryDesign_ReplyShapes(t *testing.T) {
 			MesheryAPIBaseURL = srv.URL
 			defer func() { MesheryAPIBaseURL = origURL }()
 
-			id, err := CreateMesheryDesign("name: test", "manifest", "test-design")
+			id, err := CreateMesheryDesign(designFile, "test-design", "test@example.com")
 			if tt.wantErr != "" {
 				if err == nil || !strings.Contains(err.Error(), tt.wantErr) {
 					t.Fatalf("err = %v, want substring %q", err, tt.wantErr)
