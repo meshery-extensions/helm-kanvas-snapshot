@@ -147,23 +147,47 @@ func CreateMesheryDesign(uri, name, email string) (string, error) {
 		return "", errors.ErrUnexpectedResponseCode(resp.StatusCode, string(body))
 	}
 
-	// Decode response
-	var result []map[string]interface{}
-	err = json.NewDecoder(resp.Body).Decode(&result)
+	body, err := io.ReadAll(resp.Body)
 	if err != nil {
-		body, _ := io.ReadAll(resp.Body)
-		return "", errors.ErrDecodingAPI(fmt.Errorf("failed to decode json. body: %s, error: %w", body, err))
+		return "", errors.ErrDecodingAPI(fmt.Errorf("failed to read response body: %w", err))
 	}
 
-	// Extracting the design ID from the result
-	if len(result) > 0 {
-		if id, ok := result[0]["id"].(string); ok {
-			Log.Infof("Successfully created Meshery design. ID: %s", id)
+	id, err := extractDesignID(body)
+	if err != nil {
+		return "", err
+	}
+	Log.Infof("Successfully created Meshery design. ID: %s", id)
+	return id, nil
+}
+
+func extractDesignID(body []byte) (string, error) {
+	var arr []map[string]interface{}
+	if err := json.Unmarshal(body, &arr); err == nil {
+		if len(arr) > 0 {
+			if id, ok := arr[0]["id"].(string); ok && id != "" {
+				return id, nil
+			}
+		}
+		return "", errors.ErrCreatingMesheryDesign(fmt.Errorf("failed to extract design ID from response: %s", truncateBody(body)))
+	}
+
+	var obj map[string]interface{}
+	if err := json.Unmarshal(body, &obj); err == nil {
+		if id, ok := obj["id"].(string); ok && id != "" {
 			return id, nil
 		}
+		return "", errors.ErrCreatingMesheryDesign(fmt.Errorf("failed to extract design ID from response: %s", truncateBody(body)))
 	}
 
-	return "", errors.ErrCreatingMesheryDesign(fmt.Errorf("failed to extract design ID from response"))
+	return "", errors.ErrDecodingAPI(fmt.Errorf("failed to decode json. body: %s", truncateBody(body)))
+}
+
+func truncateBody(body []byte) string {
+	const maxLen = 512
+	if len(body) > maxLen {
+		return string(body[:maxLen]) + "..."
+	}
+	return string(body)
 }
 
 const workflowDispatchURL = "https://api.github.com/repos/meshery-extensions/helm-kanvas-snapshot/actions/workflows/kanvas.yaml/dispatches"
